@@ -2,37 +2,36 @@
 
 **Author:** Oleg Ponfilenok · Independent researcher
 
-Manuscript proposing the hypothesis that any mechanism of **objective collapse** must pay a thermodynamic price of $k\ln 2$ per destroyed bit of coherence *in the pointer basis of the act*. The price is paid as heat $\Delta Q = kT\ln 2$ in an absorber at temperature $T$. This is new energy: the first law is violated, while unitary evolution is free.
+The manuscript asks whether the quantum coherence destroyed by **objective collapse** becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. We argue that this does not happen: coherence becomes entropy only within the limit set by the particle's own energy, $E/(kT\ln 2)$ bits, and no additional heat arises.
 
 | Language | Source | PDF | Notes |
 |----------|--------|-----|-------|
-| English | [`heat_from_bit_en.tex`](heat_from_bit_en.tex) | [`heat_from_bit_en.pdf`](heat_from_bit_en.pdf) | 7 sections + Declarations + 2 appendices |
-| Russian | [`heat_from_bit_ru.tex`](heat_from_bit_ru.tex) | [`heat_from_bit_ru.pdf`](heat_from_bit_ru.pdf) | 7 sections + Declarations + 2 appendices |
+| Russian | [`heat_from_bit_ru.tex`](heat_from_bit_ru.tex) | [`heat_from_bit_ru.pdf`](heat_from_bit_ru.pdf) | current version: 7 sections + Declarations |
+| English | [`heat_from_bit_en.tex`](heat_from_bit_en.tex) | [`heat_from_bit_en.pdf`](heat_from_bit_en.pdf) | previous version (tag `heating-hypothesis`); being brought into line with the Russian text |
 
-The two versions have the same content.
+The earlier version of the paper, which predicted additional heating of $kT\ln 2$ per bit of destroyed coherence, is kept under the git tag `heating-hypothesis` in both languages.
 
 ## Summary
 
-The work asks about the **thermodynamic price** of objective collapse, not about a criterion for *when* collapse occurs. The tariff is tied to **coherence in the pointer basis of the act** ($H = S_{\mathrm{coh}} = C_r$), not to the growth of subsystem entropy under unitary decoherence.
-
-- **Hypothesis:** $\delta Q = T\,\mathrm{d}S_{\mathrm{col}}$. The entropy created by objective collapse behaves as if it had been supplied as heat. The first law is violated by exactly this amount; the addition does not follow from Landauer's principle and is a postulate.
-- **State rule:** the tariff is evaluated on the state conditioned only on a physically delivered local record. Unpolarized thermal light pays nothing. A nontrivial nonnegative tariff that vanishes on pointer-diagonal states cannot be an affine functional of one local density matrix.
-- **Per-outcome tariff (pure states):** $Q_i = kT\ln(1/p_i)$; for $|{+}\rangle$, $\langle Q\rangle = kT\ln 2$.
-- **Absorption site:** a bit exists only if the two branches lead to different states of the absorber by the moment of collapse, as in a two-slit experiment where both paths meet at one point of the screen and no which-slit bit arises.
-- **Proposed tests:** calorimetry of a heralded single-photon qubit in a Mach–Zehnder interferometer ($|{+}\rangle_{\mathrm{ptr}}$ against the $I/2_{\mathrm{ptr}}$ control, $kT\ln 2$ per act, about 2.2% of the photon energy at 1550 nm and 300 K), and a simpler test with polarized incoherent light from two light-emitting diodes.
-- **Existing data:** calorimetric and radiometric constraints, and why they do not exclude the hypothesis.
+- **Question:** does coherence in the pointer basis, destroyed by objective collapse, turn into classical bits?
+- **Thought experiment:** a 10 μm photon (1440 K in temperature units) is split into 4096 paths ending on one plate at 300 K. Its coherence is 12 bits, while its energy opens only about 7 bits of new states in the plate.
+- **First scenario (the Heat from Bit hypothesis):** all coherence becomes classical entropy, so additional heat is required. Two variants are considered: the weak one pays only for the bits that do not fit, $Q=\max(E_\gamma, kT\ln N)$, and the strong one pays for every bit on top of the photon energy, $Q=E_\gamma+kT\ln N$. For 4096 paths they predict 73% and 173% of extra heating.
+- **Second scenario:** only the bits that the absorber can distinguish against thermal fluctuations become real, at most $E/(kT\ln 2)$; the remaining coherence disappears without becoming entropy, and there is no additional heat.
+- **Position of the paper:** the second scenario holds. Heat could arise only in the act of collapse itself; every bit that is really created has a carrier; the choice of a branch does not change the energy of the body; a record can dissolve in heat at no cost.
+- **Existing data:** by our estimate, calorimetry and radiometry already exclude the first scenario for microscopic alternatives (which electron absorbed the photon).
+- **Proposed test:** thermal light at 10 μm in a single spatial mode, split into 1, 2, 64 and 4096 spots on one plate at 300 K. We expect no excess heating.
 
 ## Structure
 
 1. Introduction  
-2. Intuition  
-3. Pointer basis and coherence entropy  
-4. Thermodynamics of objective collapse  
-5. Energy of the payment and the first law  
-6. Experimental proposal  
+2. Thought experiment: a photon on many paths  
+3. How many bits a body can record  
+4. Why there is no additional heat  
+5. What the data already exclude  
+6. Experiment with many paths  
 7. Discussion  
 
-Statements and Declarations follow the main text. Two appendices: dephasing and the moment of collapse on photon absorption; calorimetry of the collapse of nuclear coherence ($^{129}$Xe).
+Statements and Declarations follow the main text.
 
 ## Repository layout
 
@@ -67,7 +66,7 @@ Build artifacts (`.aux`, `.log`, `.bbl`, etc.) are listed in [`.gitignore`](.git
 
 ## Keywords
 
-objective collapse · pointer basis · quantum Darwinism · Landauer's principle · heat from bit · tariff per bit
+objective collapse · pointer basis · quantum coherence · Landauer's principle · Shannon limit · heat from bit
 
 ## License
 
