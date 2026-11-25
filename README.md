@@ -2,7 +2,7 @@
 
 **Author:** Oleg Ponfilenok · Independent researcher
 
-The manuscript asks whether the quantum coherence destroyed by **objective collapse** becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. We argue that this does not happen: coherence is not entropy but uncertainty between the branches of a superposition; it disappears together with the branches, the entropy of the absorber grows by $E/T$ whatever the number of paths, and no additional heat arises.
+In standard quantum mechanics there is no collapse: coherence goes into correlations with the environment, and the entropy of the whole does not grow. Objective collapse destroys quantum coherence and leaves a random outcome. The manuscript asks whether all of the entropy of coherence then always becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. In the opposite scenario the entropy of coherence becomes thermodynamic only as far as the outcome is recorded in a carrier with free room, and no additional heat arises. The paper gives the arguments for each scenario, considers the second more likely but not proven, and proposes an experiment that tells them apart.
 
 | Language | Source | PDF | Notes |
 |----------|--------|-----|-------|
@@ -13,22 +13,23 @@ The earlier version of the paper, which predicted additional heating of $kT\ln 2
 
 ## Summary
 
-- **Question:** does coherence in the pointer basis, destroyed by objective collapse, turn into classical bits?
-- **Thought experiment:** a 10 μm photon (1440 K in temperature units) is split into 4096 paths ending on one plate at 300 K. Its coherence is 12 bits, while its energy opens only about 7 bits of new states in the plate.
-- **First scenario (the Heat from Bit hypothesis):** all coherence becomes classical entropy, so additional heat is required. Two variants are considered: the weak one pays only for the bits that do not fit, $Q=\max(E_\gamma, kT\ln N)$, and the strong one pays for every bit on top of the photon energy, $Q=E_\gamma+kT\ln N$. For 4096 paths they predict 73% and 173% of extra heating.
-- **Second scenario:** coherence does not turn into entropy. It is uncertainty between branches and disappears together with them. All branches have the same entropy: in each the absorber has received the energy $E$ and its entropy has grown by $E/T$, that is $E/(kT\ln 2)$ bits, and the absorber cannot distinguish more than that. There is no additional heat.
-- **Position of the paper:** the second scenario holds. Heat could arise only in the act of collapse itself; every bit that is really created has a carrier; the choice of a branch does not change the energy of the body; a record can dissolve in heat at no cost.
-- **Existing data:** by our estimate, calorimetry and radiometry already exclude the first scenario for microscopic alternatives (which electron absorbed the photon).
-- **Proposed test:** thermal light at 10 μm in a single spatial mode, split into 1, 2, 64 and 4096 spots on one plate at 300 K. We expect no excess heating.
+- **Question:** does all of the coherence in the pointer basis, destroyed by objective collapse, always turn into classical bits? Without collapse, the 10 bits of a measured ten-qubit register are the entropy of a subsystem only; with objective collapse they are real randomness.
+- **Thought experiment:** a 10 μm photon (1440 K in temperature units) is spread by a defocused lens over 196,000 pixels of a microbolometer array at 300 K. Its coherence is 17.6 bits, while its energy opens only about 7 bits of new states in the array. The same array is used in the proposed test.
+- **First scenario (the Heat from Bit hypothesis):** all of the entropy of coherence becomes thermodynamic entropy, and heat is needed for the bits that do not fit into the carrier: $Q=\max(E_\gamma, kT\ln N)$. For 196,000 pixels the array would receive 3660 K per photon instead of 1440 K, 2.5 times more; for two paths or for a qubit there is no extra heat. A stronger claim, in which every bit is paid on top of the photon energy, is excluded by existing radiometry and is not considered.
+- **Second scenario:** the entropy of coherence becomes thermodynamic only as far as the outcome is recorded in a carrier with free room. A qubit remains after measurement and stores its own bit. An absorbed photon disappears, and a warm body is full: the only room is opened by the photon energy, $E/T$, that is $E/(kT\ln 2)$ bits, and it is taken by thermal motion whatever the number of paths. The rest of the coherence disappears together with the branches, and there is no additional heat.
+- **Arguments:** for the second scenario, heat could arise only in the act of collapse itself, a recorded bit has a carrier, the choice of a branch does not change the energy of the body, and a record can dissolve in heat at no cost. For the first scenario, paths separated by a macroscopic distance lead to different states of the world, and the randomness created must remain somewhere. The paper considers the second scenario more likely but not proven.
+- **Existing data:** by our estimate, calorimetry and radiometry exclude the first scenario for alternatives separated by no more than a few wavelengths (self-heating of bodies in equilibrium; calibration of a room-temperature pyroelectric detector with a 1200 K blackbody against lasers at PTB; Coblentz's 1916 measurement of the Stefan–Boltzmann constant). The case of sites separated by many wavelengths remains open.
+- **Proposed test:** light from an unresolved thermal source (a cavity blackbody behind a pinhole, about 500 K) is defocused over up to 200,000 pixels of an uncooled microbolometer array, and the heating of the pixels is summed. Each pixel is a separate room-temperature calorimeter, so the absorption sites are distinguishable by construction. The first scenario predicts that the sum grows above a few tens of pixels (+90% at 4096 pixels in the 8–14 μm band); the second predicts no change. Averaged over the band, the excess reaches 179% at 196,000 pixels. The setup uses standard equipment of thermal-imager test benches.
+- **Possible outcomes:** growth of the sum would mean both that collapse is objective and that all of the entropy of coherence between separate receivers becomes thermodynamic. No growth, which the paper considers more likely, would mean either that there is no objective collapse or that not all of the entropy of coherence becomes thermodynamic. The test is still worth doing: the equipment is already in laboratories, and for separate receivers the first scenario has not been tested.
 
 ## Structure
 
 1. Introduction  
 2. Thought experiment: a photon on many paths  
 3. How many bits a body can record  
-4. Why there is no additional heat  
+4. Arguments for and against additional heat  
 5. What the data already exclude  
-6. Experiment with many paths  
+6. Experiment: defocus on a microbolometer array  
 7. Discussion  
 
 Statements and Declarations follow the main text.
