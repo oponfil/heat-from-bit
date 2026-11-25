@@ -2,7 +2,7 @@
 
 **Author:** Oleg Ponfilenok · Independent researcher
 
-The manuscript asks whether the quantum coherence destroyed by **objective collapse** becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. We argue that this does not happen: coherence becomes entropy only within the limit set by the particle's own energy, $E/(kT\ln 2)$ bits, and no additional heat arises.
+The manuscript asks whether the quantum coherence destroyed by **objective collapse** becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. We argue that this does not happen: coherence does not turn into entropy at all, the entropy of the absorber grows by $E/T$ whatever the number of paths, and no additional heat arises.
 
 | Language | Source | PDF | Notes |
 |----------|--------|-----|-------|
@@ -16,7 +16,7 @@ The earlier version of the paper, which predicted additional heating of $kT\ln 2
 - **Question:** does coherence in the pointer basis, destroyed by objective collapse, turn into classical bits?
 - **Thought experiment:** a 10 μm photon (1440 K in temperature units) is split into 4096 paths ending on one plate at 300 K. Its coherence is 12 bits, while its energy opens only about 7 bits of new states in the plate.
 - **First scenario (the Heat from Bit hypothesis):** all coherence becomes classical entropy, so additional heat is required. Two variants are considered: the weak one pays only for the bits that do not fit, $Q=\max(E_\gamma, kT\ln N)$, and the strong one pays for every bit on top of the photon energy, $Q=E_\gamma+kT\ln N$. For 4096 paths they predict 73% and 173% of extra heating.
-- **Second scenario:** only the bits that the absorber can distinguish against thermal fluctuations become real, at most $E/(kT\ln 2)$; the remaining coherence disappears without becoming entropy, and there is no additional heat.
+- **Second scenario:** coherence does not turn into entropy, neither fully nor in part; it disappears on collapse. The entropy of the absorber grows by $E/T$, that is $E/(kT\ln 2)$ bits, as for a photon arriving along one path, and the absorber cannot distinguish more than that. There is no additional heat.
 - **Position of the paper:** the second scenario holds. Heat could arise only in the act of collapse itself; every bit that is really created has a carrier; the choice of a branch does not change the energy of the body; a record can dissolve in heat at no cost.
 - **Existing data:** by our estimate, calorimetry and radiometry already exclude the first scenario for microscopic alternatives (which electron absorbed the photon).
 - **Proposed test:** thermal light at 10 μm in a single spatial mode, split into 1, 2, 64 and 4096 spots on one plate at 300 K. We expect no excess heating.
