@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\footnotesize,x=0.6cm,y=1.5cm]
+% по горизонтали log2 N, по вертикали тепло в единицах энергии фотона
+\draw[figfg,->] (0,0) -- (19.2,0);
+\draw[figfg,->] (0,0) -- (0,3.05);
+\foreach \x/\n/\b in {0/1/0, 4/16/4, 6.9/121/{6,9}, 12/4096/12, 17.6/{196\,000}/{17,6}} {
+  \draw[figfg] (\x,0) -- (\x,-0.06);
+  \node[figfg,below,align=center] at (\x,-0.06) {\n\\\b};
+}
+\node[figfg,anchor=west,align=left] at (19.3,-0.34) {$N$\\бит};
+\node[figfg,align=center] at (8.8,-0.95) {число пикселей $N$ (шкала логарифмическая) и когерентная энтропия $\log_2 N$ в битах (шкала линейная)};
+\draw[figfg] (0,1) -- (-0.15,1) node[left] {1440 K};
+\draw[figfg] (0,2.54) -- (-0.15,2.54) node[left] {3660 K};
+\node[figfg,rotate=90] at (-3.4,1.5) {тепло на фотон};
+\draw[figfg,densely dotted] (6.9,0) -- (6.9,1);
+\draw[figfg,densely dotted] (17.6,0) -- (17.6,2.54);
+\draw[figfg,densely dotted] (0,2.54) -- (17.6,2.54);
+\draw[figblue,very thick] (0,1) -- (17.6,1);
+\draw[figacc,very thick] (0,1.04) -- (6.9,1.04) -- (17.6,2.54);
+\node[figacc,anchor=south east] at (12.6,1.95) {первый сценарий};
+\node[figblue,anchor=north west] at (7.4,0.93) {второй сценарий и механика без коллапса};
+\node[figfg,anchor=south] at (6.9,1.12) {порог};
+\end{tikzpicture}%

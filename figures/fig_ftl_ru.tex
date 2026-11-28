@@ -1,0 +1,54 @@
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+% --- вид сбоку
+% накачка
+\draw[figfg,thick,->] (6.5,2.5) -- (6.5,0.6);
+\node[figfg,anchor=west] at (6.6,1.9) {накачка 740 нм};
+% кристалл
+\draw[figfg,thick,fill=figfg!30!figbg] (6.2,-0.5) rectangle (6.8,0.5);
+\node[figfg,align=center] at (6.5,-1.05) {кристалл\\AgGaS$_2$};
+% плечо Боба: 10 мкм
+\fill[figacc!22!figbg] (6.8,0.3) -- (9.3,0.85) -- (11.6,0.55) -- (11.6,-0.55) -- (9.3,-0.85) -- (6.8,-0.3) -- cycle;
+\draw[figacc] (6.8,0.3) -- (9.3,0.85) -- (11.6,0.55);
+\draw[figacc] (6.8,-0.3) -- (9.3,-0.85) -- (11.6,-0.55);
+\node[figacc] at (8.0,0.95) {10 мкм};
+\draw[figfg,thick,fill=figfg!18!figbg] (9.3,0) ellipse [x radius=0.16, y radius=1.0];
+\node[figfg] at (9.3,-1.3) {объектив};
+\draw[figfg,thick,fill=figfg!30!figbg] (11.6,-0.95) rectangle (11.8,0.95);
+\draw[figacc,line width=1.6pt] (11.6,-0.55) -- (11.6,0.55);
+\node[figfg,anchor=west,align=left] at (12.0,0.0) {матрица\\микроболометров:\\$N$ пикселей};
+\node[figfg,anchor=west] at (12.0,2.75) {\textbf{Боб}};
+% плечо Алисы: 800 нм
+\fill[figblue!22!figbg] (6.2,0.3) -- (4.6,0.85) -- (3.5,0.12) -- (2.0,0.6) -- (2.0,-0.6) -- (3.5,-0.12) -- (4.6,-0.85) -- (6.2,-0.3) -- cycle;
+\draw[figblue] (6.2,0.3) -- (4.6,0.85) -- (3.5,0.12) -- (2.0,0.6);
+\draw[figblue] (6.2,-0.3) -- (4.6,-0.85) -- (3.5,-0.12) -- (2.0,-0.6);
+\node[figblue] at (5.45,0.95) {800 нм};
+\draw[figfg,thick,fill=figfg!18!figbg] (4.6,0) ellipse [x radius=0.16, y radius=1.0];
+\node[figfg] at (4.6,-1.3) {линза};
+% приёмник Алисы в двух положениях
+\draw[figfg,thick,fill=figfg!30!figbg] (1.8,-0.95) rectangle (2.0,0.95);
+\draw[figfg,thick,dashed] (3.4,-0.95) rectangle (3.6,0.95);
+\draw[figfg,<->] (2.15,-1.2) -- (3.35,-1.2);
+\node[figfg,align=center] at (2.3,-1.9) {приёмник Алисы\\в одном из двух положений};
+\node[figfg,align=center] at (1.6,1.75) {плоскость\\изображения:\\положение};
+\node[figfg,align=center] at (3.75,1.75) {фокальная\\плоскость:\\импульс};
+\node[figfg,anchor=west] at (0.65,2.75) {\textbf{Алиса}};
+% база
+\draw[figfg,|<->|] (2.0,-2.7) -- (11.6,-2.7) node[midway,fill=figbg,inner sep=2pt] {база $l$; плечо Алисы короче плеча Боба больше чем на $(v/c)\,l$};
+% --- вид на матрицу Боба
+\node[figfg,anchor=east,align=right] at (2.3,-4.6) {матрица Боба,\\один фотон};
+% приёмник в плоскости изображения
+\draw[figacc,dashed] (4.4,-4.54) circle [radius=0.98];
+\fill[figacc] (4.68,-4.26) rectangle (5.24,-3.7);
+\foreach \i in {0,...,8} {
+  \draw[figfg,very thin] (3.28+0.28*\i,-5.66) -- (3.28+0.28*\i,-3.42);
+  \draw[figfg,very thin] (3.28,-5.66+0.28*\i) -- (5.52,-5.66+0.28*\i);
+}
+\node[figfg,align=center] at (4.4,-6.35) {приёмник Алисы в плоскости\\изображения: несколько пикселей,\\добавочного тепла нет};
+% приёмник в фокальной плоскости
+\fill[figacc!55!figbg] (10.52,-4.54) circle [radius=0.98];
+\foreach \i in {0,...,8} {
+  \draw[figfg,very thin] (9.4+0.28*\i,-5.66) -- (9.4+0.28*\i,-3.42);
+  \draw[figfg,very thin] (9.4,-5.66+0.28*\i) -- (11.64,-5.66+0.28*\i);
+}
+\node[figfg,align=center] at (10.52,-6.35) {приёмник Алисы в фокальной\\плоскости: все $N$ пикселей,\\добавочное тепло};
+\end{tikzpicture}%
