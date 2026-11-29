@@ -1,0 +1,44 @@
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+% Тело: сетка ячеек. Пятно: круг. Пиксель: квадрат 4 x 4 ячейки внутри пятна.
+\foreach \dx/\mode in {0/0, 5.6/1} {
+  \begin{scope}[shift={(\dx,0)}]
+    \begin{scope}
+      \clip (0,0) rectangle (4.5,4.5);
+      \ifnum\mode=0
+        \fill[figblue!28!figbg] (2.25,2.25) circle (1.7);
+      \else
+        \fill[figacc!50!figbg] (2.25,1.75) rectangle (3.25,2.75);
+      \fi
+      \foreach \i in {0,0.25,...,4.5} {
+        \draw[figfg!38!figbg,line width=0.2pt] (\i,0) -- (\i,4.5);
+        \draw[figfg!38!figbg,line width=0.2pt] (0,\i) -- (4.5,\i);
+      }
+    \end{scope}
+    \draw[figfg!60!figbg,line width=0.5pt] (0,0) rectangle (4.5,4.5);
+    \draw[figblue,dashed,line width=1pt] (2.25,2.25) circle (1.7);
+    \ifnum\mode=0
+      \draw[figfg,line width=1pt] (1.5,2.75) rectangle (1.75,3.0);
+    \else
+      \draw[figacc,line width=1pt] (2.25,1.75) rectangle (3.25,2.75);
+      \draw[figfg,line width=1pt] (2.5,2.25) rectangle (2.75,2.5);
+    \fi
+  \end{scope}
+}
+\node[figfg] at (2.25,4.95) {до коллапса};
+\node[figfg] at (7.85,4.95) {после коллапса};
+\node[figfg,align=center] at (2.25,-0.7) {энергия частицы размазана\\по всему пятну};
+\node[figfg,align=center] at (7.85,-0.7) {вся энергия в одном пикселе:\\он нагрет};
+\draw[figfg,->,line width=0.8pt] (4.6,2.25) -- (5.5,2.25);
+% выноски слева
+\draw[figfg,->] (-0.9,4.2) -- (0.12,4.2);
+\node[figfg,anchor=east] at (-0.9,4.2) {тело};
+\draw[figfg,->] (-0.9,3.3) -- (1.48,2.9);
+\node[figfg,anchor=east] at (-0.9,3.3) {ячейка};
+\draw[figblue,->] (-0.9,1.6) -- (0.66,1.6);
+\node[figblue,anchor=east,align=right] at (-0.9,1.6) {пятно:\\$N_{\text{пятно}}$ ячеек};
+% выноски справа
+\draw[figfg,->] (10.6,3.6) -- (8.37,2.42);
+\node[figfg,anchor=west] at (10.6,3.6) {ячейка};
+\draw[figacc,->] (10.6,1.9) -- (8.88,1.9);
+\node[figacc,anchor=west,align=left] at (10.6,1.9) {пиксель:\\$N_{\text{пиксель}}$ ячеек};
+\end{tikzpicture}%
