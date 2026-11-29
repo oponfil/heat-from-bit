@@ -1,0 +1,284 @@
+% !TEX root = heat_from_bit_slides_ru.tex
+% Русская версия слайдов для автора; на конференцию отправляется английская.
+% Build from the slides/ folder:  tectonic heat_from_bit_slides_ru.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[no-math]{fontspec}
+\setsansfont{Avenir Next}[UprightFont={* Regular}, ItalicFont={* Italic}, BoldFont={* Demi Bold}, BoldItalicFont={* Demi Bold Italic}]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+
+% Colours: the same as in the figures of the English paper
+\colorlet{figfg}{black}
+\colorlet{figbg}{white}
+\definecolor{figacc}{RGB}{200,110,0}
+\definecolor{figblue}{RGB}{40,90,200}
+\definecolor{soft}{gray}{0.40}
+\definecolor{boxbg}{RGB}{238,243,252}
+\definecolor{accbg}{RGB}{252,241,226}
+
+\newcommand{\No}{N_{\text{pixel}}}
+\newcommand{\Np}{N_{\text{spot}}}
+\newcommand{\Sth}{S_{\text{th}}}
+\newcommand{\Sbr}{S_{\text{br}}}
+\newcommand{\rptr}{\rho_{\text{ptr}}}
+\newcommand{\Qc}{Q_{\text{c}}}
+\newcommand{\Qadd}{Q_{\text{add}}}
+\newcommand{\acc}[1]{\textcolor{figacc}{#1}}
+\newcommand{\blu}[1]{\textcolor{figblue}{#1}}
+
+% Plain look: no navigation symbols, only the slide number at the bottom
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=figblue}
+\setbeamertemplate{itemize item}{\textcolor{figblue}{\rule[0.25ex]{0.9ex}{0.9ex}}}
+\setbeamertemplate{itemize subitem}{\textcolor{soft}{--}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{3.5mm}\insertframetitle\par\vspace{1.5mm}}
+\setbeamertemplate{footline}{%
+  \hfill{\footnotesize\textcolor{soft}{\insertframenumber\,/\,\inserttotalframenumber}}\hspace{9mm}\vspace{3mm}}
+
+% Framed boxes
+\newcommand{\bluebox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=boxbg,draw=figblue,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=left]{#2};\end{tikzpicture}}
+\newcommand{\cbluebox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=boxbg,draw=figblue,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=center]{#2};\end{tikzpicture}}
+\newcommand{\caccbox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=accbg,draw=figacc,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=center]{#2};\end{tikzpicture}}
+\newcommand{\accbox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=accbg,draw=figacc,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=left]{#2};\end{tikzpicture}}
+
+\begin{document}
+
+%%% 1 ------------------------------------------------------------------
+\begin{frame}[plain]
+\vspace{7mm}
+{\LARGE\bfseries Heat from Bit}\\[1.5mm]
+{\Large Термодинамическая цена объективного коллапса}
+
+\vspace{5mm}
+{\large Олег Понфиленок}\\[0.5mm]
+{\small Независимый исследователь \ $\cdot$ \ ponfil@gmail.com}\\[0.5mm]
+{\footnotesize\textcolor{soft}{MQIS 2026 \ $\cdot$ \ RIMS, Киотский университет \ $\cdot$ \ 30 ноября 2026}}
+
+\vspace{6mm}
+\bluebox{%
+\textbf{Вопрос.} Если коллапс~--- физический процесс, сколько он стоит в тепле?\\[1.5mm]
+\textbf{Ответ.} Не меньше $kT$ на нат уничтоженной когерентности.
+Когда частица поглощается, почти всё оплачивает её собственная энергия.\\
+Остаётся \acc{\textbf{очень малое добавочное тепло}}.\\
+Мы оцениваем его величину и предлагаем опыт, чтобы его обнаружить.}
+\end{frame}
+
+%%% 2 ------------------------------------------------------------------
+\begin{frame}{Что коллапс делает с энтропией}
+\footnotesize
+Энтропия~--- это \textbf{неопределённость}, информация~--- \textbf{определённость}: энтропии складываются, информация вычитается.
+
+\vspace{1.5mm}
+\begin{center}
+\cbluebox[0.84\linewidth]{\mbox{{\large $S(\rho) \,=\, \Sth \,+\, \Sbr \,-\, I$} \qquad энтропия фон Неймана всей системы}}
+\end{center}
+
+\vspace{0.5mm}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item $\Sth=\sum_a p_a\,S(\rho_a)$, термодинамическая энтропия: неопределённость \emph{внутри} ветвей.
+\item $\Sbr=-\sum_a p_a\ln p_a$, \blu{энтропия ветвей}: неопределённость \emph{между} ветвями (базис указателей).
+\item $I=S(\rptr)-S(\rho)$, \blu{информация когерентности}: определённость, которую даёт интерференция\\
+      {\scriptsize\textcolor{soft}{(относительная энтропия когерентности; $\rptr$~--- это $\rho$ без когерентности в базисе указателей)}}.
+\item Полностью когерентные ветви (фотон на $N$ путях): $\Sbr=I=\ln N$, они ничего не вносят: $S(\rho)=\Sth$.
+\end{itemize}
+
+\vspace{0.3mm}
+\accbox{\textbf{Объективный коллапс} уничтожает $I$. Мы постулируем, что после этого $S$ не убывает.\\[0.8mm]
+Если затем остаётся \emph{одна} ветвь: \ $\Sbr\to0$, \ поэтому \ $\Sth\to\Sth'=\Sth+\Sbr$.\\[0.8mm]
+Тело должно вместить эту добавочную энтропию. У тела в равновесии нет свободных состояний (нет \textbf{места}):\\
+новые состояния открывает только энергия, $kT$ на нат. Это и есть тепло из бита.}
+\end{frame}
+
+%%% 3 ------------------------------------------------------------------
+\begin{frame}{Ячейка, пиксель, пятно: хватит ли места?}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\linewidth}
+\centering
+\input{fig_cells_slide_ru}
+\end{column}
+\begin{column}{0.45\linewidth}
+\vspace{1mm}
+\begin{itemize}\setlength{\itemsep}{1.6mm}
+\item \textbf{Ячейка}: одна тепловая степень свободы тела.
+\item \blu{\textbf{Пятно}}: где частица когерентна и может поглотиться; $\Np$ ячеек.
+\item \acc{\textbf{Пиксель}}: часть тела, до которой энергия дошла \emph{к моменту коллапса}; $\No$ ячеек.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5mm}
+\textbf{Счёт.} Фотон 10\,мкм на $N=2\times10^{5}$ пикселях при 300\,K. Его энергия $E$ может добавить энтропию $E/T$.
+
+\vspace{1.5mm}
+\begin{tikzpicture}[x=1.16cm,y=1cm,font=\footnotesize]
+\draw[figblue,thick,fill=figblue!22!white] (0,0.62) rectangle (12.2,1.12);
+\node at (6.1,0.87) {энтропия ветвей при счёте по путям: $\Sbr=\ln N=$ \textbf{12,2 ната}};
+\draw[figfg!70!white,thick,fill=figfg!10!white] (0,0) rectangle (4.8,0.5);
+\node at (2.4,0.25) {место: $E/kT=$ \textbf{4,8 ната}};
+\draw[figacc,thick,fill=figacc!28!white] (4.8,0) rectangle (12.2,0.5);
+\node at (8.5,0.25) {места нет: \textbf{7,4 ната}};
+\end{tikzpicture}
+
+\vspace{0.5mm}
+\centering\textbf{7,4 ната без места потребовали бы добавочного тепла $7{,}4\,kT$, то есть 1,5 энергии фотона.}
+\end{frame}
+
+%%% 4 ------------------------------------------------------------------
+\begin{frame}{Не меньше $kT$ на нат уничтоженной когерентности}
+\footnotesize
+\textbf{Наше допущение.} В момент коллапса ветви~--- это \emph{различимые состояния тела}.
+Пути, которые кончаются в одном состоянии, составляют одну ветвь: вспышка на экране за двумя щелями не хранит записи о щели.
+
+\vspace{1.5mm}
+Тело до поглощения: тепловое состояние (Гиббса) $\rho_0=e^{-H/kT}/Z$; его термодинамическая энтропия $S_0$.\\
+Тело в момент коллапса: состояние $\rho$; без когерентности между ветвями: $\rptr=\sum_a P_a\rho P_a$.
+
+\vspace{1mm}
+\begin{center}
+\cbluebox[0.96\linewidth]{%
+\mbox{$\left.\begin{aligned}
+&\text{из $D(\rptr\,\|\,\rho_0)\ge0$:}&\quad\Sth+\Sbr&\,\le\,S_0+(E+\Qc)/kT\\
+&\text{частица в чистом состоянии:}&\quad\Sth+\Sbr&\,=\,S_0+I
+\end{aligned}\ \right\}\ \ \Longrightarrow\ \ \boldsymbol{E+\Qc\,\ge\,kT\,I}$}}
+\end{center}
+
+\vspace{-1mm}
+{\scriptsize\textcolor{soft}{$E$: энергия от частицы. \ $\Qc$: изменение энергии в акте потери когерентности (нагрев в GRW и CSL).}}
+
+\vspace{2mm}
+\textbf{Поглощённый фотон: ветви устойчивы}, $\Qc=0$, поэтому $I\le E/kT$: не больше 4,8 ната ветвей, а не 12,2.\\[0.8mm]
+Энергия сидит в одном пикселе, и пиксель нагревается. Поэтому наибольшая энтропия, которую тело может вместить, равна
+\[S_{\max}=S_0+E/kT-\delta,\qquad \delta\approx(E/kT)^{2}/(2\No).\]
+
+\vspace{-0.5mm}
+Место~--- то, что ещё свободно: $R=S_{\max}-\Sth$. Вместе с первой строкой рамки: \ $\boldsymbol{\Sbr\le R+\delta}$.
+
+\vspace{2mm}
+\centering\caccbox[0.90\linewidth]{\mbox{\textbf{Большой пиксель: $\delta\to0$, энтропия ветвей помещается, добавочного тепла нет.}}}
+\end{frame}
+
+
+%%% 5 ------------------------------------------------------------------
+\begin{frame}{Малый пиксель: остаточное добавочное тепло}
+\footnotesize
+\textbf{Пиксель задаёт коллапс}: это область, до которой дошла энергия к моменту коллапса.
+
+\vspace{1mm}
+Суперпозиция считает неопределённость по всему \blu{пятну}.
+После коллапса неопределённость «какой пиксель поглотил» должна поместиться в \acc{одном нагретом пикселе}, а меньшая система вмещает меньше.
+
+\vspace{1.5mm}
+\begin{center}
+\cbluebox[0.94\linewidth]{%
+\mbox{нехватка места $\,\approx\,\min\!\left[\;\dfrac12\Bigl(\dfrac{E}{kT}\Bigr)^{2}\Bigl(\dfrac{1}{\No}-\dfrac{1}{\Np}\Bigr),\;\;\ln\dfrac{\Np}{\No}\;\right]$ нат}\\[1mm]
+\mbox{добавочное тепло: \ $\Qadd=kT\times{}$нехватка}}
+\end{center}
+
+\vspace{0.5mm}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item Пятно внутри пикселя: нехватки нет. Пятно много больше пикселя, нехватка мала:
+      \[\frac{\Qadd}{E}\;\approx\;\frac{E/kT}{2\No}\;=\;\frac{\Delta T}{2T}\qquad\text{($\Delta T$: нагрев пикселя одной частицей)}\]
+\item Для $\No\sim10^{7}$ и фотона 10\,мкм: \ $2\times10^{-7}$ при 300\,K; \ \acc{$\boldsymbol{\sim4\times10^{-4}}$} при 0,1\,K, где $E/kT$ в 3000 раз больше.
+\item Это тепло приносит не частица: в акте коллапса энергия не сохраняется.
+\end{itemize}
+\end{frame}
+
+%%% 6 ------------------------------------------------------------------
+\begin{frame}{Модели коллапса: где кончается пиксель?}
+\footnotesize
+Коллапс должен наступить, пока энергия ещё внутри пикселя: время $\tau$ (тепловая изоляция, от мкс до мс).\\
+{\scriptsize\textcolor{soft}{Оценки для кремния, три ячейки на атом, $\tau=1$\,мс; ветви должны различаться смещённой массой $m$.}}
+
+\vspace{1.5mm}
+\blu{\textbf{GRW, CSL, Диоши--Пенроуз}}: скорость коллапса растёт со смещённой массой.\\[0.8mm]
+\hspace*{6mm}GRW: \ $\Gamma=N_{\text{nucl}}\lambda$, \ $\lambda\approx10^{-16}\,\text{с}^{-1}$
+\ $\Rightarrow$ \ \acc{$\No\gtrsim3/(A\lambda\tau)\sim10^{18}$}
+\\
+\hspace*{6mm}Диоши--Пенроуз: \ $\tau\approx\hbar/E_G$, \ $E_G\sim Gm^{2}/R$
+\ $\Rightarrow$ \ \acc{$\No\gtrsim10^{12}$}
+
+\vspace{1.5mm}
+\blu{\textbf{Collapse Threshold}} (О.П., 2026): ветвь с борновским весом ниже $\varepsilon$ не существует; когда остаточная когерентность падает ниже $\varepsilon$, остаётся один исход и энтропия растёт: это полный коллапс.
+\[\varepsilon=1/O^{*}\approx2^{-400},\qquad O^{*}\approx3{,}5\times10^{120}\ \text{операций, выполнимых в причинной области ($\Lambda$CDM)}\]
+
+\vspace{-1mm}
+Сама она пиксель не задаёт: один фотон даёт не больше $E/kT$ нат ветвей, несколько нат, а не $400\ln2\approx277$.
+Когерентность должна упасть до порога: $e^{-\chi^{*}}=\varepsilon$, \ $\chi^{*}\approx277$.
+
+\vspace{1.5mm}
+\blu{\textbf{Branch-Dependent Proper Time}} (О.П., 2026) даёт затухание: неопределённость Каройхази отнесена к собственному времени; её флуктуации независимы в разных ветвях. Когерентность гаснет как $e^{-\chi}$:
+\[\chi=\Bigl(\frac{mc^{2}}{\hbar}\Bigr)^{2}\bigl(t_P^{2}\,\tau\bigr)^{2/3}=\chi^{*}
+\ \ \Rightarrow\ \
+m=\frac{\sqrt{\chi^{*}}\,\hbar}{c^{2}\,(t_P^{2}\tau)^{1/3}},
+\qquad
+\acc{\No\approx\frac{3m}{m_{\text{atom}}}\approx10^{6}\Bigl(\frac{1\,\text{мс}}{\tau}\Bigr)^{1/3}}\]
+
+\vspace{-1mm}
+\acc{\textbf{$\No\approx10^{6}$~--- совместная оценка двух моделей, Collapse Threshold + BDPT.}}
+\end{frame}
+
+%%% 7 ------------------------------------------------------------------
+\begin{frame}{Что говорят опыты о $\No$?}
+\footnotesize
+\textbf{Существующая радиометрия} сравнивает оптический нагрев с электрическим или со счётом фотонов.\\
+Если добавочное тепло меньше доли $f$, то $\No>(E/kT)/(2f)$. Наши условные оценки:
+
+\vspace{1.5mm}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Измерение & Приёмник & Граница \\
+\midrule
+Постоянная Стефана--Больцмана: точка золота (Blevin, Brown 1971) & комн. темп. & $\No>4\times10^{3}$ \\
+То же, криогенный радиометр (Quinn, Martin 1985) & $\sim5$\,K & $\No>7\times10^{5}$ \\
+Криогенный радиометр и счёт фотонов (M\"uller и др.\ 2013) & $\sim5$\,K & \acc{$\boldsymbol{\No>10^{7}}$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1.5mm}
+\textbf{Что значат границы.} Если $\No$ не зависит от температуры, добавочное тепло для фотона 10\,мкм на приёмнике при 300\,K меньше $4\times10^{-6}$ его энергии. Сильнее всего сейчас ограничивает криогенная радиометрия.
+
+\vspace{1.5mm}
+Граница $\No>10^{7}$ уже близка к оценке $10^{6}$--$10^{7}$ моделей Collapse Threshold + BDPT.
+\end{frame}
+
+%%% 8 ------------------------------------------------------------------
+\begin{frame}{Предлагаемый опыт}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\linewidth}
+\vspace{-1mm}
+\resizebox{\linewidth}{!}{\input{../figures/fig_tes_ru}}
+\end{column}
+\begin{column}{0.42\linewidth}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item Объявленный одиночный фотон, 10\,мкм.
+\item Существующие калориметры одиночных фотонов: плёнки вольфрама при 0,1\,K, $\No\approx2\times10^{7}$.
+\item Один и тот же датчик: в фокусе и при размазывании по $n\approx10^{4}$ поглотителям.
+\item Если пиксель~--- это поглотитель, пик энергии импульсов сдвигается на \acc{$\boldsymbol{3{,}6\times10^{-4}}$}. Сдвига нет, если коллапс наступает позже, в считывании.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5mm}
+\accbox{\textbf{Тот же опыт с запутанной парой.} Алиса измеряет положение или импульс своего фотона; Боб читает её выбор по средней энергии своих импульсов.
+Если сдвиг есть, это \textbf{сверхсветовая сигнализация}; порядок событий задан в \textbf{системе покоя реликтового излучения}.}
+
+\vspace{1.5mm}
+\centering
+{\normalsize Вопросы и рукопись: \ \textbf{ponfil@gmail.com}}
+\end{frame}
+
+\end{document}
