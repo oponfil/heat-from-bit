@@ -1,0 +1,288 @@
+% !TEX root = heat_from_bit_slides.tex
+% Short presentation (5 min), MQIS 2026, RIMS, Kyoto University, 30 November 2026.
+% Build from the slides/ folder:  tectonic heat_from_bit_slides.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[no-math]{fontspec}
+\setsansfont{Avenir Next}[UprightFont={* Regular}, ItalicFont={* Italic}, BoldFont={* Demi Bold}, BoldItalicFont={* Demi Bold Italic}]
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+
+% Colours: the same as in the figures of the English paper
+\colorlet{figfg}{black}
+\colorlet{figbg}{white}
+\definecolor{figacc}{RGB}{200,110,0}
+\definecolor{figblue}{RGB}{40,90,200}
+\definecolor{soft}{gray}{0.40}
+\definecolor{boxbg}{RGB}{238,243,252}
+\definecolor{accbg}{RGB}{252,241,226}
+
+\newcommand{\No}{N_{\text{pixel}}}
+\newcommand{\Np}{N_{\text{spot}}}
+\newcommand{\Sth}{S_{\text{th}}}
+\newcommand{\Sbr}{S_{\text{br}}}
+\newcommand{\rptr}{\rho_{\text{ptr}}}
+\newcommand{\Qc}{Q_{\text{c}}}
+\newcommand{\Qadd}{Q_{\text{add}}}
+\newcommand{\acc}[1]{\textcolor{figacc}{#1}}
+\newcommand{\blu}[1]{\textcolor{figblue}{#1}}
+
+% Plain look: no navigation symbols, only the slide number at the bottom
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=figblue}
+\setbeamertemplate{itemize item}{\textcolor{figblue}{\rule[0.25ex]{0.9ex}{0.9ex}}}
+\setbeamertemplate{itemize subitem}{\textcolor{soft}{--}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{3.5mm}\insertframetitle\par\vspace{1.5mm}}
+\setbeamertemplate{footline}{%
+  \hfill{\footnotesize\textcolor{soft}{\insertframenumber\,/\,\inserttotalframenumber}}\hspace{9mm}\vspace{3mm}}
+
+% Framed boxes
+\newcommand{\bluebox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=boxbg,draw=figblue,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=left]{#2};\end{tikzpicture}}
+\newcommand{\cbluebox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=boxbg,draw=figblue,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=center]{#2};\end{tikzpicture}}
+\newcommand{\caccbox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=accbg,draw=figacc,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=center]{#2};\end{tikzpicture}}
+\newcommand{\accbox}[2][\linewidth]{%
+  \begin{tikzpicture}\node[fill=accbg,draw=figacc,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=#1-13pt,align=left]{#2};\end{tikzpicture}}
+
+\begin{document}
+
+%%% 1 ------------------------------------------------------------------
+\begin{frame}[plain]
+\vspace{7mm}
+{\LARGE\bfseries Heat from Bit}\\[1.5mm]
+{\Large The Thermodynamic Price of Objective Collapse}
+
+\vspace{5mm}
+{\large Oleg Ponfilenok}\\[0.5mm]
+{\small Independent researcher \ $\cdot$ \ ponfil@gmail.com}\\[0.5mm]
+{\footnotesize\textcolor{soft}{MQIS 2026 \ $\cdot$ \ RIMS, Kyoto University \ $\cdot$ \ 30 November 2026}}
+
+\vspace{6mm}
+\bluebox{%
+\textbf{Question.} If collapse is a physical process, what does it cost in heat?\\[1.5mm]
+\textbf{Answer.} At least $kT$ per nat of destroyed coherence.
+When a particle is absorbed, its own energy pays almost all of it.\\
+What remains is a \acc{\textbf{very small extra heat}}.\\
+We estimate its size and propose an experiment to detect it.}
+\end{frame}
+
+%%% 2 ------------------------------------------------------------------
+\begin{frame}{What collapse does to entropy}
+\small
+Entropy is \textbf{uncertainty}, information is \textbf{certainty}: entropies add, information is subtracted.
+
+\vspace{1.5mm}
+\begin{center}
+\cbluebox[0.80\linewidth]{\mbox{{\large $S \,=\, \Sth \,+\, \Sbr \,-\, I$} \qquad von Neumann entropy of the whole system}}
+\end{center}
+
+\vspace{0.5mm}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item $\Sth=\sum_a p_a\,S(\rho_a)$, thermodynamic entropy: uncertainty \emph{inside} the branches.
+\item $\Sbr=-\sum_a p_a\ln p_a$, \blu{branch entropy}: uncertainty \emph{between} branches (pointer basis).
+\item $I=S(\rptr)-S(\rho)$, \blu{coherence information}: the certainty that interference gives\\
+      {\footnotesize\textcolor{soft}{(relative entropy of coherence; $\rptr$ is $\rho$ dephased in the pointer basis)}}.
+\item Fully coherent branches (a photon over $N$ paths): $\Sbr=I=\ln N$, so they add nothing: $S=\Sth$.
+\end{itemize}
+
+\vspace{1.5mm}
+\accbox{\textbf{Objective collapse} destroys $I$. We postulate that $S$ does not decrease.\\[0.8mm]
+If then \emph{one} branch remains: \ $\Sbr\to0$, \ so \ $\Sth\to\Sth'=\Sth+\Sbr$.\\[0.8mm]
+The body must hold this extra entropy. A body in equilibrium has no free states (no \textbf{room}):\\
+new states open only with energy, $kT$ per nat. This is the heat from a bit.}
+\end{frame}
+
+%%% 3 ------------------------------------------------------------------
+\begin{frame}{Cell, pixel, spot: is there enough room?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\linewidth}
+\centering
+\input{fig_cells_slide}
+\end{column}
+\begin{column}{0.45\linewidth}
+\vspace{1mm}
+\begin{itemize}\setlength{\itemsep}{1.6mm}
+\item \textbf{Cell}: one thermal degree of freedom of the body.
+\item \blu{\textbf{Spot}}: where the particle is coherent and can be absorbed; $\Np$ cells.
+\item \acc{\textbf{Pixel}}: the part of the body that the energy has reached \emph{by the moment of collapse}; $\No$ cells.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5mm}
+\textbf{The count.} A 10\,$\mu$m photon over $N=2\times10^{5}$ pixels at 300\,K. Its energy $E$ can add entropy $E/T$.
+
+\vspace{1.5mm}
+\begin{tikzpicture}[x=1.16cm,y=1cm,font=\footnotesize]
+\draw[figblue,thick,fill=figblue!22!white] (0,0.62) rectangle (12.2,1.12);
+\node at (6.1,0.87) {branch entropy counted by paths: $\Sbr=\ln N=$ \textbf{12.2 nats}};
+\draw[figfg!70!white,thick,fill=figfg!10!white] (0,0) rectangle (4.8,0.5);
+\node at (2.4,0.25) {room: $E/kT=$ \textbf{4.8 nats}};
+\draw[figacc,thick,fill=figacc!28!white] (4.8,0) rectangle (12.2,0.5);
+\node at (8.5,0.25) {no room: \textbf{7.4 nats}};
+\end{tikzpicture}
+
+\vspace{0.5mm}
+\centering\textbf{7.4 nats without room would need an extra heat of $7.4\,kT$, that is 1.5 photon energies.}
+\end{frame}
+
+%%% 4 ------------------------------------------------------------------
+\begin{frame}{Theorem: at least $kT$ per nat of destroyed coherence}
+\small
+\textbf{Rule.} At collapse the branches are \emph{distinguishable states of the body}.
+Paths that leave the body in the same states are one branch, as in the two-slit experiment.
+
+\vspace{1.5mm}
+Body in equilibrium $\tau=e^{-H/kT}/Z$, entropy $S_0$. State at collapse $\rho$, dephased $\rptr=\sum_a P_a\rho P_a$.
+
+\vspace{1mm}
+\begin{center}
+\cbluebox[0.80\linewidth]{%
+\mbox{$D(\rptr\,\|\,\tau)\ge0
+\quad\Longrightarrow\quad
+E+\Qc\,\ge\,kT\,\bigl[\,I+S(\rho)-S_0\,\bigr]$}\\[1.5mm]
+\mbox{particle in a pure state: \quad {\Large$E+\Qc\,\ge\,kT\,I$}}}
+\end{center}
+
+\vspace{-1mm}
+{\footnotesize\textcolor{soft}{$E$: energy brought by the particle. \ $\Qc$: energy change of the body in the act of dephasing.}}
+
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\linewidth}
+\textbf{Branches not stable}, $[P_a,H]\neq0$\\[0.5mm]
+The act itself pays: $\Qc\ge kT\,I(\tau)$.\\
+This is the known heating by measurement, e.g.\ spontaneous heating in GRW and CSL.
+\end{column}
+\begin{column}{0.49\linewidth}
+\textbf{Branches stable}, $\Qc=0$: absorbed photon\\[0.5mm]
+The particle pays: $I\le E/kT$.\\
+Room $R$ in the body: \ $\Sbr\le R+\delta$, \ $\delta\approx\dfrac{(E/kT)^2}{2\No}$.
+\end{column}
+\end{columns}
+
+\vspace{2.5mm}
+\centering\caccbox[0.80\linewidth]{\mbox{\textbf{Large pixel: $\delta\to0$, the branch entropy fits, no extra heat.}}}
+\end{frame}
+
+%%% 5 ------------------------------------------------------------------
+\begin{frame}{Small pixel: a residual extra heat}
+\small
+\textbf{The collapse sets the pixel}: it is the region the energy has reached when the collapse occurs.
+
+\vspace{1mm}
+The superposition counts the uncertainty over the whole \blu{spot}.
+After collapse the uncertainty ``which pixel absorbed'' must fit into \acc{one heated pixel}, and a smaller system holds less.
+
+\vspace{1.5mm}
+\begin{center}
+\cbluebox[0.94\linewidth]{%
+\mbox{shortage of room $\,\approx\,\min\!\left[\;\dfrac12\Bigl(\dfrac{E}{kT}\Bigr)^{2}\Bigl(\dfrac{1}{\No}-\dfrac{1}{\Np}\Bigr),\;\;\ln\dfrac{\Np}{\No}\;\right]$ nats}\\[1mm]
+\mbox{extra heat: \ $\Qadd=kT\times{}$shortage}}
+\end{center}
+
+\vspace{0.5mm}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item Spot inside the pixel: no shortage. Spot much larger than the pixel, small shortage:
+      \[\frac{\Qadd}{E}\;\approx\;\frac{E/kT}{2\No}\;=\;\frac{\Delta T}{2T}\qquad\text{($\Delta T$: heating of the pixel by one particle)}\]
+\item For $\No\sim10^{7}$ and a 10\,$\mu$m photon: \ $2\times10^{-7}$ at 300\,K; \ \acc{$\boldsymbol{\sim4\times10^{-4}}$} at 0.1\,K, where $E/kT$ is 3000 times larger.
+\item This heat is not paid by the particle: energy is not conserved in the act of collapse.
+\end{itemize}
+\end{frame}
+
+%%% 6 ------------------------------------------------------------------
+\begin{frame}{What is known about $\No$?}
+\small
+\textbf{Existing radiometry} compares optical heating with electrical heating or with photon counting.\\
+An extra heat below a fraction $f$ gives $\No>(E/kT)/(2f)$. Our conditional estimates:
+
+\vspace{1.5mm}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Measurement & Receiver & Bound \\
+\midrule
+Stefan--Boltzmann constant, gold-point blackbody (Blevin, Brown 1971) & room temp. & $\No>4\times10^{3}$ \\
+Stefan--Boltzmann constant, cryogenic radiometer (Quinn, Martin 1985) & $\sim5$\,K & $\No>7\times10^{5}$ \\
+Cryogenic radiometer vs.\ photon-counting photodiode (M\"uller et al.\ 2013) & $\sim5$\,K & \acc{$\boldsymbol{\No>10^{7}}$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1.5mm}
+\textbf{What the bounds mean.} If $\No$ does not depend on temperature, the extra heat for a 10\,$\mu$m photon on a receiver at 300\,K is below $4\times10^{-6}$ of its energy. Cryogenic radiometry is the strongest constraint today.
+
+\vspace{1.5mm}
+What sets $\No$ is the moment of collapse, and that depends on the collapse model.
+\end{frame}
+
+%%% 7 ------------------------------------------------------------------
+\begin{frame}{Collapse models: where does the pixel end?}
+\small
+Collapse must occur while the energy is still inside the pixel: time $\tau$ (thermal isolation, $\mu$s to ms).\\
+{\footnotesize\textcolor{soft}{Estimates for silicon, three cells per atom, $\tau=1$\,ms; the branches must differ by a displaced mass $m$.}}
+
+\vspace{1.5mm}
+\blu{\textbf{GRW, CSL, Di\'osi--Penrose}}: the collapse rate grows with the displaced mass.\\[0.8mm]
+\hspace*{6mm}GRW: \ $\Gamma=N_{\text{nucl}}\lambda$, \ $\lambda\approx10^{-16}\,\text{s}^{-1}$
+\ $\Rightarrow$ \ \acc{$\No\gtrsim3/(A\lambda\tau)\sim10^{18}$}
+\\
+\hspace*{6mm}Di\'osi--Penrose: \ $\tau\approx\hbar/E_G$, \ $E_G\sim Gm^{2}/R$
+\ $\Rightarrow$ \ \acc{$\No\gtrsim10^{12}$}
+
+\vspace{1.5mm}
+\blu{\textbf{Collapse Threshold}} (O.P., 2026): a branch with Born weight below $\varepsilon$ does not exist; when the residual coherence falls below $\varepsilon$, one outcome remains and the entropy grows: a full collapse.
+\[\varepsilon=1/O^{*}\approx2^{-400},\qquad O^{*}\approx3.5\times10^{120}\ \text{operations executable in the causal patch ($\Lambda$CDM)}\]
+
+\vspace{-1mm}
+It sets no pixel by itself: one photon gives at most $E/kT$ nats of branches, a few nats and not $400\ln2\approx277$.
+The coherence must decay to the threshold: $e^{-\chi^{*}}=\varepsilon$, \ $\chi^{*}\approx277$.
+
+\vspace{1.5mm}
+\blu{\textbf{Branch-Dependent Proper Time}} (O.P., 2026) gives the decay: the K\'arolyh\'azy uncertainty is attached to proper time; its fluctuations are independent in different branches. Coherence decays as $e^{-\chi}$:
+\[\chi=\Bigl(\frac{mc^{2}}{\hbar}\Bigr)^{2}\bigl(t_P^{2}\,\tau\bigr)^{2/3}=\chi^{*}
+\ \ \Rightarrow\ \
+m=\frac{\sqrt{\chi^{*}}\,\hbar}{c^{2}\,(t_P^{2}\tau)^{1/3}},
+\qquad
+\acc{\No\approx\frac{3m}{m_{\text{atom}}}\approx10^{6}\Bigl(\frac{1\,\text{ms}}{\tau}\Bigr)^{1/3}}\]
+
+\vspace{-1mm}
+\acc{\textbf{$\No\approx10^{6}$ is the joint estimate of the two models, Collapse Threshold + BDPT.}}
+\end{frame}
+
+%%% 8 ------------------------------------------------------------------
+\begin{frame}{Proposed experiment}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\linewidth}
+\vspace{-1mm}
+\resizebox{\linewidth}{!}{\input{../figures/fig_tes_en}}
+\end{column}
+\begin{column}{0.42\linewidth}
+\begin{itemize}\setlength{\itemsep}{1.2mm}
+\item Heralded single photon, 10\,$\mu$m.
+\item Existing single-photon calorimeters: tungsten films at 0.1\,K, $\No\approx2\times10^{7}$.
+\item Same sensor, in focus and spread over $n\approx10^{4}$ absorbers.
+\item If the pixel is the absorber, the pulse-energy peak shifts by \acc{$\boldsymbol{3.6\times10^{-4}}$}. No shift if collapse occurs later, in the readout.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5mm}
+\accbox{\textbf{Same experiment with an entangled pair.} Alice measures the position or the momentum of her photon; Bob reads her choice from his mean pulse energy.
+If the shift exists, this is \textbf{superluminal signalling}, with the time order set in the \textbf{CMB rest frame}.}
+
+\vspace{1.5mm}
+\centering
+{\normalsize Questions and the manuscript: \ \textbf{ponfil@gmail.com}}
+\end{frame}
+
+\end{document}
