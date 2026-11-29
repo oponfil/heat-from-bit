@@ -5,7 +5,7 @@
 \node[figfg] at (8.8,3.6) {когерентность фотона на 196\,000 пикселей: 17,6 бита};
 \draw[figfg,|<->|] (0,2.95) -- (6.9,2.95) node[midway,fill=figbg,inner sep=2pt] {место есть: 6,9 бита};
 \draw[figfg,|<->|] (6.9,2.95) -- (17.6,2.95) node[midway,fill=figbg,inner sep=2pt] {места нет: 10,7 бита};
-\draw[figfg,densely dotted] (6.9,2.8) -- (6.9,-0.1);
+\draw[figfg,densely dotted] (6.9,2.8) -- (6.9,1.0);
 % без коллапса
 \node[figfg,anchor=east] at (-0.35,2.3) {без коллапса};
 \draw[figfg,thick,fill=figfg!18!figbg] (0,2.0) rectangle (6.9,2.6);
@@ -20,8 +20,6 @@
 \node[figfg] at (12.25,1.4) {энтропия; ещё 2220 K тепла};
 % сценарий без нагрева
 \node[figfg,anchor=east] at (-0.35,0.5) {сценарий без нагрева};
-\draw[figfg,thick,fill=figfg!18!figbg] (0,0.2) rectangle (6.9,0.8);
-\node[figfg] at (3.45,0.5) {энтропия; 1440 K};
-\draw[figfg,thick,dashed] (6.9,0.2) rectangle (17.6,0.8);
-\node[figfg] at (12.25,0.5) {исчезают без энтропии и тепла};
+\draw[figfg,thick,dashed] (0,0.2) rectangle (17.6,0.8);
+\node[figfg] at (8.8,0.5) {энтропия ветвей: 17,6 бита; в каждой ветви тепло 1440 K};
 \end{tikzpicture}%
