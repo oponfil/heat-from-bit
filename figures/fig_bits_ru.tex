@@ -1,25 +1,33 @@
 \begin{tikzpicture}[font=\footnotesize,x=0.6cm,y=1cm]
 % 1 единица по горизонтали = 1 бит
-\node[figfg,anchor=east] at (-0.35,3.6) {до поглощения};
-\draw[figblue,thick,fill=figblue!25!figbg] (0,3.3) rectangle (17.6,3.9);
-\node[figfg] at (8.8,3.6) {когерентность фотона на 196\,000 пикселей: 17,6 бита};
-\draw[figfg,|<->|] (0,2.95) -- (6.9,2.95) node[midway,fill=figbg,inner sep=2pt] {место есть: 6,9 бита};
-\draw[figfg,|<->|] (6.9,2.95) -- (17.6,2.95) node[midway,fill=figbg,inner sep=2pt] {места нет: 10,7 бита};
-\draw[figfg,densely dotted] (6.9,2.8) -- (6.9,1.0);
+\node[figfg,anchor=east] at (-0.35,4.5) {до поглощения};
+\draw[figblue,thick,fill=figblue!25!figbg] (0,4.2) rectangle (17.6,4.8);
+\node[figfg] at (8.8,4.5) {когерентность фотона по 196\,000 путям: 17,6 бита};
+\draw[figfg,|<->|] (0,3.85) -- (6.9,3.85) node[midway,fill=figbg,inner sep=2pt] {тело различает: до 6,9 бита};
+\draw[figfg,|<->|] (6.9,3.85) -- (17.6,3.85) node[midway,fill=figbg,inner sep=2pt] {тело не различает: 10,7 бита};
+\draw[figfg,densely dotted] (6.9,3.7) -- (6.9,0.1);
 % без коллапса
-\node[figfg,anchor=east] at (-0.35,2.3) {без коллапса};
-\draw[figfg,thick,fill=figfg!18!figbg] (0,2.0) rectangle (6.9,2.6);
-\node[figfg] at (3.45,2.3) {декогерируют};
-\draw[figblue,thick,fill=figblue!25!figbg] (6.9,2.0) rectangle (17.6,2.6);
-\node[figfg] at (12.25,2.3) {остаются когерентными};
+\node[figfg,anchor=east] at (-0.35,3.2) {без коллапса};
+\draw[figfg,thick,fill=figfg!18!figbg] (0,2.9) rectangle (6.9,3.5);
+\node[figfg] at (3.45,3.2) {декогерируют};
+\draw[figblue,thick,fill=figblue!25!figbg] (6.9,2.9) rectangle (17.6,3.5);
+\node[figfg] at (12.25,3.2) {остаются когерентными};
 % сценарий с нагревом
-\node[figfg,anchor=east] at (-0.35,1.4) {сценарий с нагревом};
-\draw[figfg,thick,fill=figfg!18!figbg] (0,1.1) rectangle (6.9,1.7);
-\node[figfg] at (3.45,1.4) {энтропия; 1440 K};
-\draw[figacc,thick,fill=figacc!30!figbg] (6.9,1.1) rectangle (17.6,1.7);
-\node[figfg] at (12.25,1.4) {энтропия; ещё 2220 K тепла};
+\node[figfg,anchor=east] at (-0.35,2.3) {сценарий с нагревом};
+\draw[figfg,thick,fill=figfg!18!figbg] (0,2.0) rectangle (6.9,2.6);
+\node[figfg] at (3.45,2.3) {энтропия; 1440 K};
+\draw[figblue,thick,dashed] (6.9,2.0) rectangle (17.6,2.6);
+\node[figfg] at (12.25,2.3) {пути слились при поглощении};
 % сценарий без нагрева
-\node[figfg,anchor=east] at (-0.35,0.5) {сценарий без нагрева};
-\draw[figfg,thick,dashed] (0,0.2) rectangle (17.6,0.8);
-\node[figfg] at (8.8,0.5) {энтропия ветвей: 17,6 бита; в каждой ветви тепло 1440 K};
+\node[figfg,anchor=east] at (-0.35,1.4) {сценарий без нагрева};
+\draw[figfg,thick,dashed] (0,1.1) rectangle (6.9,1.7);
+\node[figfg] at (3.45,1.4) {энтропия ветвей; 1440 K};
+\draw[figblue,thick,dashed] (6.9,1.1) rectangle (17.6,1.7);
+\node[figfg] at (12.25,1.4) {пути слились при поглощении};
+% счёт по путям
+\node[figfg,anchor=east] at (-0.35,0.5) {счёт по путям};
+\draw[figfg,thick,fill=figfg!18!figbg] (0,0.2) rectangle (6.9,0.8);
+\node[figfg] at (3.45,0.5) {энтропия; 1440 K};
+\draw[figacc,thick,fill=figacc!30!figbg] (6.9,0.2) rectangle (17.6,0.8);
+\node[figfg] at (12.25,0.5) {энтропия; ещё 2220 K тепла};
 \end{tikzpicture}%
