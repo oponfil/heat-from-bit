@@ -8,10 +8,10 @@
     \node[figfg,align=center] at (0.85,0) {источник\\[-2pt]пар};
     % вестник
     \draw[figfg,->] (0.85,0.35) -- (0.85,0.95);
-    \node[figfg,anchor=west] at (0.95,0.8) {к вестнику};
+    \node[figfg,anchor=west] at (0.95,0.8) {800 нм, к вестнику};
     % путь сигнального фотона
     \ifnum\mode=0
-      \fill[figblue!25!figbg] (1.7,0.08) -- (3.6,0.55) -- (6.6,0.02) -- (6.6,-0.02) -- (3.6,-0.55) -- (1.7,-0.08) -- cycle;
+      \fill[figblue!25!figbg] (1.7,0.08) -- (3.6,0.55) -- (6.6,-0.23) -- (6.6,-0.27) -- (3.6,-0.55) -- (1.7,-0.08) -- cycle;
     \else
       \fill[figblue!25!figbg] (1.7,0.08) -- (3.6,0.55) -- (6.6,0.95) -- (6.6,-0.95) -- (3.6,-0.55) -- (1.7,-0.08) -- cycle;
     \fi
@@ -30,7 +30,14 @@
         \draw[figacc,line width=0.9pt,fill=figacc!18!figbg] (6.6,\yy) rectangle (7.0,\yy+0.4);
       \fi
     }
-    \node[figfg,anchor=west,align=left] at (7.15,0.75) {датчики};
+    \node[figfg] at (6.8,1.28) {$\vdots$};
+    \node[figfg] at (6.8,-1.02) {$\vdots$};
+    \node[figblue] at (2.45,-0.62) {10 мкм};
+    \ifnum\mode=0
+      \node[figfg,anchor=west,align=left] at (7.15,0.75) {матрица\\[-2pt]датчиков};
+    \else
+      \node[figfg,anchor=west,align=left] at (7.15,0.75) {$n\approx10^{4}$\\[-2pt]в пятне};
+    \fi
     % гистограмма высот импульсов
     \draw[figfg,->] (9.0,-0.8) -- (12.6,-0.8) node[below left] {энергия импульса};
     \draw[figfg,->] (9.0,-0.8) -- (9.0,0.9);
