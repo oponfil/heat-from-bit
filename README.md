@@ -2,39 +2,41 @@
 
 **Author:** Oleg Ponfilenok · Independent researcher
 
-In standard quantum mechanics there is no collapse: coherence goes into correlations with the environment, and the entropy of the whole does not grow. Objective collapse destroys quantum coherence and leaves a random outcome. The manuscript asks whether all of the entropy of coherence then always becomes thermodynamic entropy. If it did, a warm absorber would not have enough states to hold it, and the missing states could only appear together with additional heat, in violation of the first law. In the opposite scenario the entropy of coherence becomes thermodynamic only as far as the outcome is recorded in a carrier with free room, and no additional heat arises. The paper gives the arguments for each scenario, considers the scenario without heating more likely but not proven, and proposes an experiment that tells them apart.
+Objective collapse, if it exists, destroys the coherence between branches. The manuscript asks what then happens to the branch entropy and whether heat is needed for it. The answer is a general inequality: for every nat of coherence destroyed in a body in thermal equilibrium, the body receives at least $kT$ of energy, either from the absorbed particle or from the act of collapse itself. For an absorbed photon the energy of the photon covers almost everything. What remains is a small residual extra heat, set by the number of thermal degrees of freedom the energy has reached by the moment of collapse. The paper derives it, bounds it from existing radiometry, and proposes an experiment.
 
-| Language | Source | PDF | Notes |
-|----------|--------|-----|-------|
-| Russian | [`heat_from_bit_ru.tex`](heat_from_bit_ru.tex) | [`heat_from_bit_ru.pdf`](heat_from_bit_ru.pdf) | current version: 8 sections + Declarations |
-| English | [`heat_from_bit_en.tex`](heat_from_bit_en.tex) | [`heat_from_bit_en.pdf`](heat_from_bit_en.pdf) | previous version (tag `heating-hypothesis`); being brought into line with the Russian text |
+| Language | Source | PDF |
+|----------|--------|-----|
+| Russian | [`heat_from_bit_ru.tex`](heat_from_bit_ru.tex) | [`heat_from_bit_ru.pdf`](heat_from_bit_ru.pdf) |
+| English | [`heat_from_bit_en.tex`](heat_from_bit_en.tex) | [`heat_from_bit_en.pdf`](heat_from_bit_en.pdf) |
 
-The earlier version of the paper, which predicted additional heating of $kT\ln 2$ per bit of destroyed coherence, is kept under the git tag `heating-hypothesis` in both languages.
+The two versions have the same sections, formulas, numbers and references. Earlier versions of the paper, which predicted a large additional heating, are kept in the git history (tag `heating-hypothesis` and later commits).
 
 ## Summary
 
-- **Question:** does all of the coherence in the pointer basis, destroyed by objective collapse, always turn into classical bits? Without collapse, the 10 bits of a measured ten-qubit register are the entropy of a subsystem only; with objective collapse they are real randomness.
-- **Thought experiment:** a 10 μm photon (1440 K in temperature units) is spread by a defocused lens over 196,000 pixels of a microbolometer array at 300 K. Its coherence is 17.6 bits, while its energy opens only about 7 bits of new states in the array. The same array is used in the proposed test.
-- **Scenario with heating (the Heat from Bit hypothesis):** all of the entropy of coherence becomes thermodynamic entropy, and heat is needed for the bits that do not fit into the carrier: $Q=\max(E_\gamma, kT\ln N)$. For 196,000 pixels the array would receive 3660 K per photon instead of 1440 K, 2.5 times more; for two paths or for a qubit there is no extra heat. A stronger claim, in which every bit is paid on top of the photon energy, is excluded by existing radiometry and is not considered.
-- **Scenario without heating:** the entropy of coherence becomes thermodynamic only as far as the outcome is recorded in a carrier with free room. A qubit remains after measurement and stores its own bit. An absorbed photon disappears, and a warm body is full: the only room is opened by the photon energy, $E/T$, that is $E/(kT\ln 2)$ bits, and it is taken by thermal motion whatever the number of paths. The rest of the coherence disappears together with the branches, and there is no additional heat.
-- **Arguments:** additional heat could arise only in the act of collapse itself, which is not unitary; this holds for both scenarios. For the scenario without heating: a recorded bit has a carrier, the choice of a branch does not change the energy of the body, a record can dissolve in heat at no cost, and the scenario with heating requires a preferred frame. For the scenario with heating, paths separated by a macroscopic distance lead to different states of the world, and the randomness created must remain somewhere. The paper considers the scenario without heating more likely but not proven.
-- **Existing data:** by our estimate, calorimetry and radiometry exclude the scenario with heating for alternatives separated by no more than a few wavelengths (self-heating of bodies in equilibrium; calibration of a room-temperature pyroelectric detector with a 1200 K blackbody against lasers at PTB; Coblentz's 1916 measurement of the Stefan–Boltzmann constant). The case of sites separated by many wavelengths remains open.
-- **Proposed test:** light from an unresolved thermal source (a cavity blackbody behind a pinhole, about 500 K) is defocused over up to 200,000 pixels of an uncooled microbolometer array, and the heating of the pixels is summed. Each pixel is a separate room-temperature calorimeter, so the absorption sites are distinguishable by construction. The scenario with heating predicts that the sum grows above a few tens of pixels (+90% at 4096 pixels in the 8–14 μm band); the second predicts no change. Averaged over the band, the excess reaches 179% at 196,000 pixels. The setup uses standard equipment of thermal-imager test benches.
-- **Possible outcomes:** growth of the sum would mean both that collapse is objective and that all of the entropy of coherence between separate receivers becomes thermodynamic. No growth, which the paper considers more likely, would mean either that there is no objective collapse or that not all of the entropy of coherence becomes thermodynamic. The test is still worth doing: the equipment is already in laboratories, and for separate receivers the scenario with heating has not been tested.
-- **Superluminal link:** if the scenario with heating is true, it leads to superluminal signalling with a pair of photons entangled in transverse momentum. One photon, near 10 μm, goes to the microbolometer array; the other is absorbed either in the image plane of the crystal (position) or in the focal plane of a lens (momentum). The choice of the plane changes the heat on the array, though not the photon counts. The order of the two acts is defined in the rest frame of the cosmic microwave background, as in the Collapse Threshold paper. Under the scenario without heating there is no such link.
+- **Three quantities.** The entropy of the whole system is $S=S_{\mathrm{th}}+S_{\mathrm{br}}-I$: thermodynamic entropy plus branch entropy minus coherence information. We assume that it does not decrease under objective collapse.
+- **Hypothesis.** When one branch is left after the loss of coherence, the branch entropy becomes thermodynamic and requires heat $kT$ per nat (the Heat from Bit hypothesis, the scenario with heating). In the scenario without heating the branches remain.
+- **Apparent conflict.** A 10 μm photon spread over 196,000 pixels of a microbolometer array at 300 K has 17.6 bits of branch entropy before absorption, while its energy opens only 6.9 bits of room in the array.
+- **Counting rule.** By the moment of collapse the branches are distinguishable states of the body: paths that leave the body in the same states make up one branch, as in the two-slit experiment. Counting branches by paths is rejected; for alternatives closer than a wavelength it is excluded, by our estimate, by calorimetry and radiometry.
+- **General inequality.** $E+Q_{\mathrm{c}}\ge kT\,I$: the energy from the particle plus the energy from the act of collapse is at least $kT$ per nat of destroyed coherence. If the branches are stable, the particle pays; if they are not, the act itself heats the body, which is the known heating under measurement of a non-conserved quantity (as in GRW and CSL).
+- **Residual effect.** Let the particle be coherent over a spot of $N_{\mathrm{spot}}$ cells (thermal degrees of freedom) and let its energy have spread over a pixel of $N_{\mathrm{pixel}}$ cells by the moment of collapse. The superposition counts the uncertainty over the whole spot, but after collapse it has to fit into one heated pixel. The shortage is the smaller of $\tfrac12(E/kT)^2(1/N_{\mathrm{pixel}}-1/N_{\mathrm{spot}})$ and $\ln(N_{\mathrm{spot}}/N_{\mathrm{pixel}})$ nats; for a small shortage and a large spot the extra heat is the fraction $(E/kT)/(2N_{\mathrm{pixel}})$ of the particle energy.
+- **Bounds.** Existing radiometry gives, by our conditional estimate, $N_{\mathrm{pixel}}>4\times10^{3}$ for a room-temperature receiver and up to $N_{\mathrm{pixel}}>10^{7}$ for cryogenic receivers. Collapse models that require a displaced mass give at least $10^{6}$.
+- **Proposed experiment.** Heralded single photons at 10 μm are either focused on one sensor of an array of existing single-photon calorimeters or spread over about $10^{4}$ of them. If the pixel coincides with the absorber of a sensor, the peak of the pulse energies out of focus is shifted by about $4\times10^{-4}$ relative to the focus. Purpose-built smaller absorbers would give up to a few $10^{-3}$.
+- **Superluminal signalling.** If the shift exists, the same experiment with an entangled pair gives superluminal signalling: one party chooses how to measure its photon, and the other reads the choice from the mean energy of its pulses. A preferred frame is then required.
 
 ## Structure
 
 1. Introduction  
 2. Thought experiment: a photon on many paths  
 3. How many bits a body can record  
-4. Arguments for and against additional heat  
-5. What the data already exclude  
-6. Experiment: defocus on a microbolometer array  
-7. Superluminal link: an experiment with an entangled pair  
-8. Discussion  
+4. Theorem: there is enough room in the body  
+5. Conditions of the theorem and counting by paths  
+6. Residual effect  
+7. Counting by paths and existing data  
+8. Experiments  
+9. Superluminal signalling  
+10. Discussion  
 
-Statements and Declarations follow the main text.
+Statements and declarations follow the main text.
 
 ## Repository layout
 
@@ -44,7 +46,7 @@ heat_from_bit_en.pdf   # Compiled English PDF
 heat_from_bit_ru.tex   # Russian manuscript (LaTeX source)
 heat_from_bit_ru.pdf   # Compiled Russian PDF
 refs.bib               # Shared bibliography
-figures/               # TikZ figures of the Russian version (bit budget, heat versus number of pixels, setup)
+figures/               # TikZ figures, Russian (*_ru.tex) and English (*_en.tex)
 build.ps1              # Windows build script (pdflatex + bibtex)
 ```
 
@@ -70,7 +72,7 @@ Build artifacts (`.aux`, `.log`, `.bbl`, etc.) are listed in [`.gitignore`](.git
 
 ## Keywords
 
-objective collapse · pointer basis · quantum coherence · Landauer's principle · Shannon limit · heat from bit
+objective collapse · pointer basis · quantum coherence · branch entropy · Landauer's principle · thermodynamics of measurement · single-photon calorimeters · heat from bit
 
 ## License
 
